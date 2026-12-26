@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="412" viewBox="0 0 1280 412" role="img" aria-labelledby="title description">
+<title id="title">停哪啦 · Android 停车助手</title>
+<desc id="description">记下车位、照片和楼层，再按车牌找回每辆车。蓝色是你，绿色是车。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#082f30"/><stop offset="1" stop-color="#005e51"/></linearGradient>
+ <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 52V0H52" fill="none" stroke="#6af2c3" opacity=".16" stroke-width="1.5"/></pattern>
+ <clipPath id="bounds"><rect width="1280" height="412" rx="30"/></clipPath>
+ <g id="pin"><path d="M0 0C-8-7-42-44-42-68A42 42 0 1 1 42-68C42-44 8-7 0 0Z" stroke="white" stroke-width="4"/><circle cy="-68" r="15" fill="white"/></g>
+</defs>
+<g clip-path="url(#bounds)">
+ <rect width="1280" height="412" fill="url(#bg)"/>
+ <path d="M710 0H1280V412H585Z" fill="url(#grid)"/>
+ <g fill="none" stroke="#92f5cf" opacity=".15">
+  <circle cx="1008" cy="211" r="130"/><circle cx="1008" cy="211" r="212"/><circle cx="1008" cy="211" r="294"/>
+ </g>
+ <path d="M774 282L881 255Q902 250 898 230L893 209Q890 191 909 187L1082 144" fill="none" stroke="#bafbe6" stroke-linecap="round" stroke-dasharray="8 13" stroke-width="6"/>
+ <circle cx="774" cy="282" r="36" fill="#498bff" opacity=".26"/>
+ <circle cx="774" cy="282" r="14" fill="#478bff" stroke="white" stroke-width="5"/>
+ <ellipse cx="1082" cy="144" rx="36" ry="10" fill="#001e20" opacity=".4"/>
+ <use href="#pin" x="1082" y="144" fill="#12be87"/>
+ <rect x="959" y="231" width="250" height="110" rx="22" fill="#f4fffc"/>
+ <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <text x="984" y="272" fill="#087a63" font-size="21" font-weight="bold">地下车库</text>
+  <text x="984" y="315" fill="#123936" font-size="32" font-weight="bold">B2 层 · 018 号</text>
+  <g transform="translate(76 62) scale(.65)">
+   <rect width="108" height="108" rx="25" fill="#10b981"/>
+   <path fill="white" d="M54,91Q23,64 23,45A31,31 0,1 1,85 45Q85,64 54,91Z"/>
+   <path fill="#008268" fill-rule="evenodd" d="M41,65V27H56C77,27 77,54 56,54H50V65Z M50,35H56C65,35 65,46 56,46H50Z"/>
+  </g>
+  <text x="167" y="112" font-size="39" font-weight="bold" fill="white">停哪啦</text>
+  <text x="317" y="108" font-size="20" font-family="Segoe UI, sans-serif" letter-spacing="3" fill="#85e7c5">ANDROID</text>
+  <text x="72" y="236" font-size="62" font-weight="bold" fill="#fff">车停在哪一层？</text>
+  <text x="77" y="304" font-size="29" fill="#def9f0">存个位置，拍下车位，回程按车牌找。</text>
+  <text x="78" y="361" font-size="21" fill="#85e7c5">无需登录　 /　多车管理　 /　本机存储</text>
+ </g>
+</g>
+</svg>
