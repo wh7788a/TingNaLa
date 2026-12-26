@@ -1,4 +1,6 @@
-﻿"""Fetch the Windows toolchain into a project-local cache."""
+# 停哪啦（TingNaLa） · © 2026 wh7788a · https://github.com/wh7788a/TingNaLa
+# 仅限个人非商业使用，须保留并显示来源。详见 LICENSE。
+"""Fetch the Windows toolchain into a project-local cache."""
 from pathlib import Path
 import os, subprocess, secrets, zipfile, hashlib, re
 root=Path(__file__).resolve().parent

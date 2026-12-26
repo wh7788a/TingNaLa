@@ -1,4 +1,6 @@
-﻿package com.wanghua.parking
+// 停哪啦（TingNaLa） · © 2026 wh7788a · https://github.com/wh7788a/TingNaLa
+// 仅限个人非商业使用，须保留并显示来源。详见 LICENSE。
+package com.wanghua.parking
 
 import android.content.*
 import android.database.Cursor

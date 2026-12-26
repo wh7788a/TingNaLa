@@ -1,3 +1,5 @@
+// 停哪啦（TingNaLa） · © 2026 wh7788a · https://github.com/wh7788a/TingNaLa
+// 仅限个人非商业使用，须保留并显示来源。详见 LICENSE。
 @file:Suppress("DEPRECATION","OVERRIDE_DEPRECATION")
 package com.wanghua.parking
 
@@ -1220,13 +1222,34 @@ class MainActivity:Activity(),LocationListener{
             item(2,"地图与定位"){settings()}
             item(3,"备份与恢复"){settings(true)}
             put(Space(this@MainActivity),match,0,1f)
-            put(txt("仅保存在本机    ·    v1.1.1",12,muted))
+            put(col().apply{
+                background=bg(mint,14);pad(12,12)
+                put(txt("停哪啦（TingNaLa） · © 2026 wh7788a",12,ink,true))
+                put(txt("https://github.com/wh7788a/TingNaLa",12,green),top=3)
+                put(txt("仅限个人非商业使用 · 查看许可  ›",13,green,true),top=9)
+                setOnClickListener{showLicense()}
+            })
+            put(txt("仅保存在本机    ·    v1.1.2",12,muted),top=12)
         }
         val width=minOf(dp(300),(root.width*.81).toInt())
         scrim.addView(panel,FrameLayout.LayoutParams(width,match))
         root.addView(scrim,FrameLayout.LayoutParams(match,match))
         panel.translationX=-width.toFloat()
         panel.animate().translationX(0f).setDuration(190).start()
+    }
+    private fun showLicense(){
+        page="license"
+        val content=overlay("使用许可与来源"){home();menu()}
+        val notice=assets.open("tingnala/LICENSE.txt").bufferedReader(Charsets.UTF_8).use{it.readText()}
+        content.put(col().apply{
+            background=bg(white,20);pad(17)
+            put(txt(notice,14,ink).apply{setLineSpacing(0f,1.23f);setTextIsSelectable(true)})
+        })
+        content.put(button("复制项目链接",white,green){
+            getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(
+                ClipData.newPlainText("停哪啦","https://github.com/wh7788a/TingNaLa"))
+            toast("已复制项目链接")
+        },top=12)
     }
     fun settings(backup:Boolean=false){
         page="settings"
@@ -1277,7 +1300,7 @@ class MainActivity:Activity(),LocationListener{
                 put(button("导入备份",green,mint){openDoc(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"),21)},0,47,1f)
             },top=14)
         },top=15)
-        content.put(txt("停哪啦  1.1.1   ·   仅在使用时定位",12,muted).apply{gravity=Gravity.CENTER},top=22)
+        content.put(txt("停哪啦  1.1.2   ·   仅在使用时定位",12,muted).apply{gravity=Gravity.CENTER},top=22)
         content.gap(20)
     }
     fun openDoc(intent:Intent,code:Int){
@@ -1322,6 +1345,7 @@ class MainActivity:Activity(),LocationListener{
     override fun onBackPressed(){
         when(page){
             "adjust"->finishAdjust()
+            "license"->{home();menu()}
             "menu"->{closeLayer();page="home"}
             "home"->super.onBackPressed()
             "detail"->overview()

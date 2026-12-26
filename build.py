@@ -1,4 +1,6 @@
-﻿"""Build the Android package locally on Windows with the pinned toolchain."""
+# 停哪啦（TingNaLa） · © 2026 wh7788a · https://github.com/wh7788a/TingNaLa
+# 仅限个人非商业使用，须保留并显示来源。详见 LICENSE。
+"""Build the Android package locally on Windows with the pinned toolchain."""
 from pathlib import Path
 import os, subprocess, shutil, sys
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -24,6 +26,7 @@ for name in ['parking','emulator'] if '--test' in sys.argv else ['parking']:
     raw=out/(name+'-raw.apk')
     shutil.copyfile('build/base.apk',raw)
     with ZipFile('lib/amap.jar') as source, ZipFile(raw,'a',compression=ZIP_DEFLATED) as apk:
+        apk.write('LICENSE','assets/tingnala/LICENSE.txt')
         for item in source.namelist():
             if not item.endswith('/') and (item.startswith('assets/') or (name=='parking' and item.startswith('lib/'))):
                 apk.writestr(item,source.read(item))
@@ -35,5 +38,5 @@ for name in ['parking','emulator'] if '--test' in sys.argv else ['parking']:
     run(java,'-jar',signer,'verify','--verbose','--print-certs',target)
     if name=='parking':
         (root.parent/'output').mkdir(exist_ok=True)
-        shutil.copyfile(target,root.parent/'output'/'停哪啦-1.1.1.apk')
+        shutil.copyfile(target,root.parent/'output'/'停哪啦-1.1.2.apk')
 

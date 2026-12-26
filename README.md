@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wh7788a/TingNaLa/releases/download/v1.1.1/TingNaLa-v1.1.1.apk"><img alt="下载 APK v1.1.1" src="https://img.shields.io/badge/下载_APK-v1.1.1-008167?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/wh7788a/TingNaLa/releases/download/v1.1.2/TingNaLa-v1.1.2.apk"><img alt="下载 APK v1.1.2" src="https://img.shields.io/badge/下载_APK-v1.1.2-008167?style=for-the-badge&logo=android&logoColor=white"></a>
   <img alt="Android 8.0 及以上" src="https://img.shields.io/badge/Android-8.0%2B-173c37?style=for-the-badge">
   <a href="https://github.com/wh7788a/TingNaLa/releases"><img alt="GitHub 下载量" src="https://img.shields.io/github/downloads/wh7788a/TingNaLa/total?style=for-the-badge&color=008167&label=Downloads"></a>
 </p>
@@ -23,7 +23,11 @@
 
 停车时拍下「B2 层 · 018 号」旁的立柱，回程点**上次停车**，按车牌选车。走到车库附近，再对照照片和备注找到那一排。
 
-**首次使用无需注册、部署服务器或申请 Key。** 在 Android 8.0 及以上的 ARM 手机下载 [TingNaLa-v1.1.1.apk](https://github.com/wh7788a/TingNaLa/releases/download/v1.1.1/TingNaLa-v1.1.1.apk)，安装后允许应用在使用期间获取精确位置即可。
+> **仅限个人非商业安装与使用，必须保留并显示来源。** [阅读使用许可](LICENSE) · [查看引用信息](NOTICE.md)  
+> 停哪啦（TingNaLa） · © 2026 wh7788a  
+> https://github.com/wh7788a/TingNaLa
+
+**首次使用无需注册、部署服务器或申请 Key。** 在 Android 8.0 及以上的 ARM 手机下载 [TingNaLa-v1.1.2.apk](https://github.com/wh7788a/TingNaLa/releases/download/v1.1.2/TingNaLa-v1.1.2.apk)，安装后允许应用在使用期间获取精确位置即可。
 
 ## 两种地图效果
 
@@ -47,7 +51,7 @@
 
 **只想让高德带你走到车旁？** 手机已安装高德地图 App 就够了。选中一条停车记录，点 **高德找车**，停哪啦会把目的地交给高德地图规划步行路线。这个操作无需在停哪啦里填写 Key。应用内的连线和距离只表示相对位置，实际步行路线由高德地图提供。
 
-> 以上及下方均为模拟器截图，车辆和车牌为演示数据。系统定位截图来自 v1.1.1，高德底图截图来自 v1.1。v1.1.1 已在车名下方单独显示已填写的车牌。
+> 以上及下方均为模拟器截图，车辆和车牌为演示数据。系统定位截图来自 v1.1.1，高德底图截图来自 v1.1。从 v1.1.1 起，应用在车名下方单独显示已填写的车牌。
 
 ## 记一次停车，再找到它
 
@@ -91,6 +95,22 @@
 - APK 不内置个人高德 Key。启用内嵌高德地图后，高德 SDK 会联网处理位置、选点、设备和网络信息，并使用所填 Key 对应的服务额度。停车照片和备注不会发送给高德 SDK。分享安装包不会带上你输入的 Key 或停车记录。
 - **卸载或清除数据前先备份。** 从「☰ → 备份与恢复」导出 `.parking` 文件，妥善保存到应用以外的位置。备份含车辆、记录、备注和照片，未加密，不含 Key。导入时按记录 ID 去重，保留本机已有数据。
 
+## 使用许可与署名
+
+本项目公开源码，采用[个人非商业使用许可](LICENSE)。个人可下载安装，或从未经修改的源码构建供本人使用的版本。未经书面授权，禁止商用、集成、二次打包和再分发。分享给朋友时请发送本项目的官方链接。
+
+v1.1.2 在 **☰ 菜单底部** 显示项目名、作者和原始链接。点击署名卡片即可离线查看许可全文、复制项目链接。使用时须保留这些信息，具体引用格式见 [NOTICE.md](NOTICE.md)。第三方 SDK 和地图内容适用各自的许可。
+
+<details>
+<summary>查看 v1.1.2 菜单署名和离线许可截图</summary>
+
+<p align="center">
+  <img src="docs/screenshots/menu.png" width="280" alt="停哪啦菜单底部的项目名称、作者和地址">
+  <img src="docs/screenshots/license.png" width="280" alt="应用内的个人非商业使用许可">
+</p>
+
+</details>
+
 ## 从源码构建
 
 使用原生 Kotlin、SQLite 和高德 Android SDK。Windows x64 环境需安装 Python 3.10+ 并可使用 `curl.exe`。在仓库根目录运行以下命令。
@@ -101,8 +121,8 @@ python build.py
 ```
 
 - 准备脚本下载构建工具与依赖，在本机 `private/` 目录创建签名证书和密码。请保管好该目录，切勿提交。使用各依赖时请遵守相应许可。
-- 安装包生成在 `build/parking.apk`，同时复制到上级目录的 `output/停哪啦-1.1.1.apk`。发布包支持 `arm64-v8a` 和 `armeabi-v7a`。
-- 自行签名时，请用构建输出的证书 SHA1 申请 Key，并同步修改 [MainActivity.kt](src/MainActivity.kt) 设置页展示的发布版指纹。不同签名无法直接覆盖安装，换包前请先备份。
+- 安装包生成在 `build/parking.apk`，同时复制到上级目录的 `output/停哪啦-1.1.2.apk`。发布包支持 `arm64-v8a` 和 `armeabi-v7a`。
+- 自行签名时，请用构建输出的证书 SHA1 申请 Key。设置页展示的是 GitHub 发布包的指纹。不同签名无法直接覆盖安装，换包前请先备份。
 - `python build.py --test` 额外生成 `build/emulator.apk`，供 x86 模拟器测试系统定位，该包不包含高德 ARM 原生库。
 
 ---
